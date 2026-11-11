@@ -1,0 +1,17 @@
+attack,layer,rejected
+re-roll: fresh noise for a reused node,prover: constraint system unsatisfied,true
+re-roll: open previous state with other noise,prover: constraint system unsatisfied,true
+rewrite: change a committed record,prover: constraint system unsatisfied,true
+rewrite: change an absorbed partial sum,prover: constraint system unsatisfied,true
+"grind: noise not derived from (k, beta, t)",prover: constraint system unsatisfied,true
+grind: different beacon value,prover: constraint system unsatisfied,true
+grind: different key,prover: constraint system unsatisfied,true
+skip: step index t+1,prover: constraint system unsatisfied,true
+fork: previous digest of another history,prover: constraint system unsatisfied,true
+bias: shift the released value,prover: constraint system unsatisfied,true
+replay proof with verifier's own (different) S*,verifier: pairing check fails,true
+replay proof at another step index,verifier: pairing check fails,true
+replay proof with the real beacon value,verifier: pairing check fails,true
+replay proof with another batch root,verifier: pairing check fails,true
+replay proof with a shifted output,verifier: pairing check fails,true
+replay proof under another key commitment,verifier: pairing check fails,true

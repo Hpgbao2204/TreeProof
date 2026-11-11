@@ -1,0 +1,2 @@
+T,L,eps,delta,rho,sigma_tree,sigma_naive,trials,max_err_p95_tree,max_err_p95_naive,uniform_bound_tree
+8760,13,1.0000,1e-06,0.017469,20.0178,500.7307,2000,248.0000,2263.0000,378.4746

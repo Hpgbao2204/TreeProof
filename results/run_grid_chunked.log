@@ -1,0 +1,76 @@
+TreeProof benchmarks: GOMAXPROCS=16, windows/amd64, runs=5
+[grid]
+  step     L= 4 B= 16:   36548 constraints, prove 142 ms
+  wrote grid.csv (1 rows)
+  step     L= 8 B= 16:   42528 constraints, prove 156 ms
+  wrote grid.csv (2 rows)
+  step     L=13 B= 16:   50003 constraints, prove 213 ms
+  wrote grid.csv (3 rows)
+  step     L=16 B= 16:   54488 constraints, prove 223 ms
+  wrote grid.csv (4 rows)
+  step     L=20 B= 16:   60468 constraints, prove 245 ms
+  wrote grid.csv (5 rows)
+  step     L=24 B= 16:   66448 constraints, prove 305 ms
+  wrote grid.csv (6 rows)
+  step     L=28 B= 16:   72428 constraints, prove 320 ms
+  wrote grid.csv (7 rows)
+  step     L=32 B= 16:   78408 constraints, prove 346 ms
+  wrote grid.csv (8 rows)
+  one-shot      B= 16:   30190 constraints, prove 111 ms
+  wrote grid.csv (9 rows)
+  step     L= 4 B= 64:   81236 constraints, prove 348 ms
+  wrote grid.csv (10 rows)
+  step     L= 8 B= 64:   87216 constraints, prove 365 ms
+  wrote grid.csv (11 rows)
+  step     L=13 B= 64:   94691 constraints, prove 390 ms
+  wrote grid.csv (12 rows)
+  step     L=16 B= 64:   99176 constraints, prove 412 ms
+  wrote grid.csv (13 rows)
+  step     L=20 B= 64:  105156 constraints, prove 451 ms
+  wrote grid.csv (14 rows)
+  step     L=24 B= 64:  111136 constraints, prove 448 ms
+  wrote grid.csv (15 rows)
+  step     L=28 B= 64:  117116 constraints, prove 476 ms
+  wrote grid.csv (16 rows)
+  step     L=32 B= 64:  123096 constraints, prove 482 ms
+  wrote grid.csv (17 rows)
+  one-shot      B= 64:   74878 constraints, prove 316 ms
+  wrote grid.csv (18 rows)
+  step     L= 4 B=256:  259988 constraints, prove 907 ms
+  wrote grid.csv (19 rows)
+  step     L= 8 B=256:  265968 constraints, prove 1053 ms
+  wrote grid.csv (20 rows)
+  step     L=13 B=256:  273443 constraints, prove 1060 ms
+  wrote grid.csv (21 rows)
+  step     L=16 B=256:  277928 constraints, prove 1081 ms
+  wrote grid.csv (22 rows)
+  step     L=20 B=256:  283908 constraints, prove 1086 ms
+  wrote grid.csv (23 rows)
+  step     L=24 B=256:  289888 constraints, prove 1134 ms
+  wrote grid.csv (24 rows)
+  step     L=28 B=256:  295868 constraints, prove 1127 ms
+  wrote grid.csv (25 rows)
+  step     L=32 B=256:  301848 constraints, prove 1147 ms
+  wrote grid.csv (26 rows)
+  one-shot      B=256:  253630 constraints, prove 905 ms
+  wrote grid.csv (27 rows)
+  done in 254.5 s
+[chunked]
+    4096 records =  16 chunks: chunks 14.1 s (873 ms each), step 172 ms (44407 constraints), verify 12.2 ms, 4452 bytes
+  wrote chunked.csv (1 rows)
+   16384 records =  64 chunks: chunks 54.6 s (845 ms each), step 305 ms (71191 constraints), verify 46.3 ms, 16932 bytes
+  wrote chunked.csv (2 rows)
+   65536 records = 256 chunks: chunks 231.4 s (896 ms each), step 769 ms (178327 constraints), verify 190.6 ms, 66852 bytes
+  wrote chunked.csv (3 rows)
+    4096 records =   4 chunks: chunks 12.9 s (3185 ms each), step 188 ms (37711 constraints), verify 4.6 ms, 1332 bytes
+  wrote chunked.csv (4 rows)
+   16384 records =  16 chunks: chunks 52.3 s (3232 ms each), step 216 ms (44407 constraints), verify 14.1 ms, 4452 bytes
+  wrote chunked.csv (5 rows)
+   65536 records =  64 chunks: chunks 207.1 s (3203 ms each), step 354 ms (71191 constraints), verify 49.4 ms, 16932 bytes
+  wrote chunked.csv (6 rows)
+  receipt B=  64: 6 hashes, 224 bytes, 59.2 us
+  receipt B=1024: 10 hashes, 352 bytes, 100.2 us
+  receipt B=4096: 12 hashes, 416 bytes, 127.9 us
+  wrote receipt.csv (3 rows)
+  done in 712.3 s
+total 966.8 s

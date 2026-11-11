@@ -1,0 +1,7 @@
+gadget,constraints,L,B,kappa,sigma
+R_in (batch root + count),59214,13,64,128,1024.0000
+R_rng: key opening + PRF,932,13,64,128,1024.0000
+R_rng: full (with sampler),14175,13,64,128,1024.0000
+R_state + R_out (frontier),21304,13,64,128,1024.0000
+Step circuit (complete),94691,13,64,128,1024.0000
+One-shot baseline circuit,74878,13,64,128,1024.0000

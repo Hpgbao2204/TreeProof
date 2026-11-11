@@ -1,0 +1,2 @@
+L,B,constraints,compile_s,setup_s,prove_ms,prove_sd_ms,verify_ms,proof_bytes,vk_bytes,prove_heap_mb
+13,64,74878,0.1979,3.7505,352.8418,13.9040,1.4208,196,720,277.3125

@@ -1,0 +1,18 @@
+# build outputs
+*.exe
+code/bench
+# LaTeX
+paper/*.aux
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/comment.cut
+# diagram previews and scratch results
+paper/diagrams/*.png
+paper/diagrams/__pycache__/
+experiments/results_quick/
+experiments/results_tmp/
+__pycache__/

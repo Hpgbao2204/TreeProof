@@ -1,0 +1,14 @@
+TreeProof benchmarks: GOMAXPROCS=16, windows/amd64, runs=5
+[chunked]
+    4096 records =   4 chunks: chunks 10.8 s (2682 ms each), step 143 ms (37711 constraints), verify 4.3 ms, 1332 bytes
+  wrote chunked.csv (1 rows)
+   16384 records =  16 chunks: chunks 49.6 s (3069 ms each), step 201 ms (44407 constraints), verify 14.5 ms, 4452 bytes
+  wrote chunked.csv (2 rows)
+   65536 records =  64 chunks: chunks 189.7 s (2930 ms each), step 304 ms (71191 constraints), verify 37.6 ms, 16932 bytes
+  wrote chunked.csv (3 rows)
+  receipt B=  64: 6 hashes, 224 bytes, 51.3 us
+  receipt B=1024: 10 hashes, 352 bytes, 84.3 us
+  receipt B=4096: 12 hashes, 416 bytes, 101.2 us
+  wrote receipt.csv (3 rows)
+  done in 298.1 s
+total 298.1 s

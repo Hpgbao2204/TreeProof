@@ -1,0 +1,34 @@
+TreeProof benchmarks: GOMAXPROCS=16, windows/amd64, runs=5
+[oneshot]
+  one-shot: 74878 constraints, prove 353 ms
+  wrote oneshot.csv (1 rows)
+  done in 6.1 s
+[step]
+  L L= 4 B=  64:    81236 constraints, prove 363 ms, verify 1.51 ms, setup 4.0 s
+  wrote step.csv (1 rows)
+  L L= 8 B=  64:    87216 constraints, prove 389 ms, verify 1.37 ms, setup 4.3 s
+  wrote step.csv (2 rows)
+  L L=13 B=  64:    94691 constraints, prove 422 ms, verify 1.52 ms, setup 4.3 s
+  wrote step.csv (3 rows)
+  L L=16 B=  64:    99176 constraints, prove 400 ms, verify 1.40 ms, setup 4.4 s
+  wrote step.csv (4 rows)
+  L L=20 B=  64:   105156 constraints, prove 408 ms, verify 1.35 ms, setup 4.4 s
+  wrote step.csv (5 rows)
+  L L=24 B=  64:   111136 constraints, prove 428 ms, verify 1.37 ms, setup 4.5 s
+  wrote step.csv (6 rows)
+  L L=28 B=  64:   117116 constraints, prove 457 ms, verify 1.36 ms, setup 4.8 s
+  wrote step.csv (7 rows)
+  L L=32 B=  64:   123096 constraints, prove 454 ms, verify 1.37 ms, setup 4.8 s
+  wrote step.csv (8 rows)
+  B L=13 B=  16:    50003 constraints, prove 197 ms, verify 1.28 ms, setup 2.5 s
+  wrote step.csv (9 rows)
+  B L=13 B=  64:    94691 constraints, prove 366 ms, verify 1.38 ms, setup 4.0 s
+  wrote step.csv (10 rows)
+  B L=13 B= 256:   273443 constraints, prove 1032 ms, verify 1.40 ms, setup 11.3 s
+  wrote step.csv (11 rows)
+  B L=13 B=1024:   988454 constraints, prove 2827 ms, verify 1.41 ms, setup 37.5 s
+  wrote step.csv (12 rows)
+  B L=13 B=4096:  3848496 constraints, prove 10873 ms, verify 1.32 ms, setup 131.4 s
+  wrote step.csv (13 rows)
+  done in 333.2 s
+total 339.3 s
