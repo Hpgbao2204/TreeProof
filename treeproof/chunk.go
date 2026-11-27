@@ -27,14 +27,14 @@ func NewChunkCircuit(bc int) *ChunkCircuit {
 func (c *ChunkCircuit) Define(api frontend.API) error {
 	root, x := gadgetIn(api, c.ID, c.Flag, c.Salt)
 	api.AssertIsEqual(root, c.Root)
-	api.AssertIsEqual(hashVars(api, x, c.Zx), c.Cx)
+	api.AssertIsEqual(hashD(api, DomCount, x, c.Zx), c.Cx)
 	return nil
 }
 
 // ChunkAssign returns the assignment and the public pair (root, cx).
 func ChunkAssign(b Batch, zx fr.Element) (*ChunkCircuit, fr.Element, fr.Element) {
 	c := NewChunkCircuit(len(b.ID))
-	root, cx := b.Root(), H(feInt(b.Count()), zx)
+	root, cx := b.Root(), HD(DomCount, feInt(b.Count()), zx)
 	c.Root, c.Cx, c.Zx = root, cx, zx
 	for j := range b.ID {
 		c.ID[j], c.Flag[j], c.Salt[j] = b.ID[j], b.Flag[j], b.Salt[j]
@@ -70,10 +70,10 @@ func (c *AggStepCircuit) Define(api frontend.API) error {
 	cx := make([]frontend.Variable, len(c.XI))
 	x := frontend.Variable(0)
 	for i := range c.XI {
-		cx[i] = hashVars(api, c.XI[i], c.ZI[i])
+		cx[i] = hashD(api, DomCount, c.XI[i], c.ZI[i])
 		x = api.Add(x, c.XI[i])
 	}
-	api.AssertIsEqual(hashVars(api, cx...), c.R)
+	api.AssertIsEqual(hashD(api, DomChunks, cx...), c.R)
 	ck, e := gadgetRng(api, c.P, c.K, c.RK, c.Beta, c.T)
 	api.AssertIsEqual(ck, c.Ck)
 	sPrev, sNext, y := gadgetState(api, c.P, c.T, x, e, c.A, c.E, c.Z, c.ZNew)
@@ -89,10 +89,10 @@ func (c *Curator) StepChunked(counts []int64, zs []fr.Element, beta fr.Element) 
 	cxs := make([]fr.Element, len(counts))
 	var x int64
 	for i := range counts {
-		cxs[i] = H(feInt(counts[i]), zs[i])
+		cxs[i] = HD(DomCount, feInt(counts[i]), zs[i])
 		x += counts[i]
 	}
-	r := H(cxs...)
+	r := HD(DomChunks, cxs...)
 	n := c.P.Slots()
 	t := c.T + 1
 	nu := Nu(t)
@@ -135,14 +135,14 @@ func (c *Curator) StepChunked(counts []int64, zs []fr.Element, beta fr.Element) 
 func (b Batch) MerklePath(j int) (leaf fr.Element, path []fr.Element) {
 	lvl := make([]fr.Element, len(b.ID))
 	for i := range b.ID {
-		lvl[i] = H(b.ID[i], feUint(uint64(b.Flag[i])), b.Salt[i])
+		lvl[i] = HD(DomLeaf, b.ID[i], feUint(uint64(b.Flag[i])), b.Salt[i])
 	}
 	leaf = lvl[j]
 	for len(lvl) > 1 {
 		path = append(path, lvl[j^1])
 		nxt := make([]fr.Element, len(lvl)/2)
 		for i := range nxt {
-			nxt[i] = H(lvl[2*i], lvl[2*i+1])
+			nxt[i] = HD(DomNode, lvl[2*i], lvl[2*i+1])
 		}
 		lvl, j = nxt, j/2
 	}
@@ -153,9 +153,9 @@ func VerifyPath(root, leaf fr.Element, j int, path []fr.Element) bool {
 	cur := leaf
 	for _, sib := range path {
 		if j&1 == 0 {
-			cur = H(cur, sib)
+			cur = HD(DomNode, cur, sib)
 		} else {
-			cur = H(sib, cur)
+			cur = HD(DomNode, sib, cur)
 		}
 		j /= 2
 	}

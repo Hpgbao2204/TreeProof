@@ -1,0 +1,139 @@
+TreeProof benchmarks: GOMAXPROCS=16, windows/amd64, runs=5
+[breakdown]
+  R_in (batch root + count)           59214
+  R_rng: key opening + PRF              932
+  R_rng: full (with sampler)          14175
+  R_state + R_out (frontier)          21304
+  Step circuit (complete)             94691
+  One-shot baseline circuit           74878
+  wrote breakdown.csv (6 rows)
+  done in 0.9 s
+[oneshot]
+  one-shot: 74878 constraints, prove 274 ms
+  wrote oneshot.csv (1 rows)
+  done in 4.7 s
+[sampler]
+  kappa= 64 sigma=    16 rows=   194:    2023 constraints, prove 11 ms, SD<=2^-56.4
+  kappa= 64 sigma=    64 rows=   770:    2600 constraints, prove 15 ms, SD<=2^-54.4
+  kappa= 64 sigma=   256 rows=  3074:    4909 constraints, prove 19 ms, SD<=2^-52.4
+  kappa= 64 sigma=  1024 rows= 12290:   14143 constraints, prove 35 ms, SD<=2^-50.4
+  kappa= 64 sigma=  4096 rows= 49154:   51079 constraints, prove 103 ms, SD<=2^-48.4
+  kappa= 96 sigma=    16 rows=   194:    2039 constraints, prove 11 ms, SD<=2^-88.4
+  kappa= 96 sigma=    64 rows=   770:    2616 constraints, prove 15 ms, SD<=2^-86.4
+  kappa= 96 sigma=   256 rows=  3074:    4925 constraints, prove 20 ms, SD<=2^-84.4
+  kappa= 96 sigma=  1024 rows= 12290:   14159 constraints, prove 33 ms, SD<=2^-82.4
+  kappa= 96 sigma=  4096 rows= 49154:   51095 constraints, prove 105 ms, SD<=2^-80.4
+  kappa=128 sigma=    16 rows=   194:    2055 constraints, prove 14 ms, SD<=2^-102.9
+  kappa=128 sigma=    64 rows=   770:    2632 constraints, prove 15 ms, SD<=2^-102.9
+  kappa=128 sigma=   256 rows=  3074:    4941 constraints, prove 19 ms, SD<=2^-102.9
+  kappa=128 sigma=  1024 rows= 12290:   14175 constraints, prove 33 ms, SD<=2^-102.9
+  kappa=128 sigma=  4096 rows= 49154:   51111 constraints, prove 108 ms, SD<=2^-102.9
+  wrote sampler.csv (15 rows)
+  done in 25.2 s
+[e2e]
+  64 consecutive releases proven, verified and matched against the reference
+  wrote e2e.csv (64 rows)
+  done in 23.9 s
+[grid]
+  step     L= 4 B= 16:   36548 constraints, prove 134 ms
+  wrote grid.csv (1 rows)
+  step     L= 8 B= 16:   42528 constraints, prove 146 ms
+  wrote grid.csv (2 rows)
+  step     L=13 B= 16:   50003 constraints, prove 179 ms
+  wrote grid.csv (3 rows)
+  step     L=16 B= 16:   54488 constraints, prove 187 ms
+  wrote grid.csv (4 rows)
+  step     L=20 B= 16:   60468 constraints, prove 198 ms
+  wrote grid.csv (5 rows)
+  step     L=24 B= 16:   66448 constraints, prove 268 ms
+  wrote grid.csv (6 rows)
+  step     L=28 B= 16:   72428 constraints, prove 272 ms
+  wrote grid.csv (7 rows)
+  step     L=32 B= 16:   78408 constraints, prove 277 ms
+  wrote grid.csv (8 rows)
+  one-shot      B= 16:   30190 constraints, prove 91 ms
+  wrote grid.csv (9 rows)
+  step     L= 4 B= 64:   81236 constraints, prove 296 ms
+  wrote grid.csv (10 rows)
+  step     L= 8 B= 64:   87216 constraints, prove 302 ms
+  wrote grid.csv (11 rows)
+  step     L=13 B= 64:   94691 constraints, prove 313 ms
+  wrote grid.csv (12 rows)
+  step     L=16 B= 64:   99176 constraints, prove 352 ms
+  wrote grid.csv (13 rows)
+  step     L=20 B= 64:  105156 constraints, prove 359 ms
+  wrote grid.csv (14 rows)
+  step     L=24 B= 64:  111136 constraints, prove 352 ms
+  wrote grid.csv (15 rows)
+  step     L=28 B= 64:  117116 constraints, prove 378 ms
+  wrote grid.csv (16 rows)
+  step     L=32 B= 64:  123096 constraints, prove 380 ms
+  wrote grid.csv (17 rows)
+  one-shot      B= 64:   74878 constraints, prove 266 ms
+  wrote grid.csv (18 rows)
+  step     L= 4 B=256:  259988 constraints, prove 813 ms
+  wrote grid.csv (19 rows)
+  step     L= 8 B=256:  265968 constraints, prove 900 ms
+  wrote grid.csv (20 rows)
+  step     L=13 B=256:  273443 constraints, prove 920 ms
+  wrote grid.csv (21 rows)
+  step     L=16 B=256:  277928 constraints, prove 924 ms
+  wrote grid.csv (22 rows)
+  step     L=20 B=256:  283908 constraints, prove 927 ms
+  wrote grid.csv (23 rows)
+  step     L=24 B=256:  289888 constraints, prove 931 ms
+  wrote grid.csv (24 rows)
+  step     L=28 B=256:  295868 constraints, prove 950 ms
+  wrote grid.csv (25 rows)
+  step     L=32 B=256:  301848 constraints, prove 945 ms
+  wrote grid.csv (26 rows)
+  one-shot      B=256:  253630 constraints, prove 726 ms
+  wrote grid.csv (27 rows)
+  done in 220.8 s
+[prefix]
+  prefix t=  1:     73388 constraints, prove 253 ms
+  wrote prefix.csv (1 rows)
+  prefix t=  2:    132601 constraints, prove 477 ms
+  wrote prefix.csv (2 rows)
+  prefix t=  4:    251027 constraints, prove 727 ms
+  wrote prefix.csv (3 rows)
+  prefix t=  8:    487880 constraints, prove 1304 ms
+  wrote prefix.csv (4 rows)
+  prefix t= 16:    961586 constraints, prove 2375 ms
+  wrote prefix.csv (5 rows)
+  prefix t= 32:   1908997 constraints, prove 4458 ms
+  wrote prefix.csv (6 rows)
+  prefix t= 64:   3803819 constraints (compiled only)
+  wrote prefix.csv (7 rows)
+  prefix t=128:   7593464 constraints (compiled only)
+  wrote prefix.csv (8 rows)
+  done in 180.4 s
+[step]
+  L L= 4 B=  64:    81236 constraints, prove 274 ms, verify 1.12 ms, setup 3.2 s
+  wrote step.csv (1 rows)
+  L L= 8 B=  64:    87216 constraints, prove 282 ms, verify 1.13 ms, setup 3.5 s
+  wrote step.csv (2 rows)
+  L L=13 B=  64:    94691 constraints, prove 318 ms, verify 1.12 ms, setup 3.6 s
+  wrote step.csv (3 rows)
+  L L=16 B=  64:    99176 constraints, prove 324 ms, verify 1.10 ms, setup 3.8 s
+  wrote step.csv (4 rows)
+  L L=20 B=  64:   105156 constraints, prove 346 ms, verify 1.16 ms, setup 3.9 s
+  wrote step.csv (5 rows)
+  L L=24 B=  64:   111136 constraints, prove 358 ms, verify 1.11 ms, setup 4.0 s
+  wrote step.csv (6 rows)
+  L L=28 B=  64:   117116 constraints, prove 373 ms, verify 1.09 ms, setup 4.2 s
+  wrote step.csv (7 rows)
+  L L=32 B=  64:   123096 constraints, prove 393 ms, verify 1.11 ms, setup 4.4 s
+  wrote step.csv (8 rows)
+  B L=13 B=  16:    50003 constraints, prove 160 ms, verify 1.11 ms, setup 2.2 s
+  wrote step.csv (9 rows)
+  B L=13 B=  64:    94691 constraints, prove 311 ms, verify 1.13 ms, setup 3.6 s
+  wrote step.csv (10 rows)
+  B L=13 B= 256:   273443 constraints, prove 903 ms, verify 1.13 ms, setup 10.0 s
+  wrote step.csv (11 rows)
+  B L=13 B=1024:   988454 constraints, prove 2546 ms, verify 1.15 ms, setup 30.4 s
+  wrote step.csv (12 rows)
+  B L=13 B=4096:  3848496 constraints, prove 9011 ms, verify 1.06 ms, setup 119.6 s
+  wrote step.csv (13 rows)
+  done in 288.4 s
+total 744.3 s

@@ -16,3 +16,7 @@ paper/diagrams/__pycache__/
 experiments/results_quick/
 experiments/results_tmp/
 __pycache__/
+
+# outputs that the README regenerates
+results_quick/
+figs/

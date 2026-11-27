@@ -1,0 +1,65 @@
+t,fault,outcome,reason,extra,matches_reference,prove_ms,recovery_ms,beacon_delay_s,late_records
+1,none,accepted,accepted,,true,328.5250,0.0000,0,0
+2,none,accepted,accepted,,true,317.0700,0.0000,0,0
+3,late-beacon,accepted,accepted,,true,310.0140,0.0000,7200,0
+4,checkpoint-join,accepted,accepted,1 verifiers joined so far,true,312.3580,0.0000,0,0
+5,checkpoint-join,accepted,accepted,2 verifiers joined so far,true,321.7980,0.0000,0,0
+6,late-records,accepted,accepted,,true,315.6780,0.0000,0,4
+7,crash-restart,accepted,accepted,,true,303.1630,303.1630,0,0
+8,late-beacon,accepted,accepted,,true,310.8490,0.0000,10800,0
+9,none,accepted,accepted,,true,308.7180,0.0000,0,0
+10,none,accepted,accepted,,true,339.9930,0.0000,0,0
+11,none,accepted,accepted,,true,359.9020,0.0000,0,0
+12,late-records,accepted,accepted,,true,327.9910,0.0000,0,2
+13,checkpoint-join,accepted,accepted,3 verifiers joined so far,true,338.4190,0.0000,0,0
+14,crash-restart,accepted,accepted,,true,319.5760,319.5760,0,0
+15,none,accepted,accepted,,true,312.9020,0.0000,0,0
+16,duplicate,accepted,accepted,second copy rejected,true,312.2820,0.0000,0,0
+17,none,accepted,accepted,,true,304.5280,0.0000,0,0
+18,late-beacon,accepted,accepted,,true,312.9680,0.0000,3600,0
+19,crash-restart,accepted,accepted,,true,303.7760,303.7760,0,0
+20,checkpoint-join,accepted,accepted,4 verifiers joined so far,true,305.1150,0.0000,0,0
+21,none,accepted,accepted,,true,340.7030,0.0000,0,0
+22,none,accepted,accepted,,true,324.8040,0.0000,0,0
+23,duplicate,accepted,accepted,second copy rejected,true,307.1050,0.0000,0,0
+24,none,accepted,accepted,,true,346.1280,0.0000,0,0
+25,none,accepted,accepted,,true,332.3070,0.0000,0,0
+26,none,accepted,accepted,,true,327.1180,0.0000,0,0
+27,none,accepted,accepted,,true,328.0560,0.0000,0,0
+28,none,accepted,accepted,,true,327.5540,0.0000,0,0
+29,none,accepted,accepted,,true,309.3070,0.0000,0,0
+30,late-beacon,accepted,accepted,,true,314.9820,0.0000,10800,0
+31,checkpoint-join,accepted,accepted,5 verifiers joined so far,true,320.1810,0.0000,0,0
+32,none,accepted,accepted,,true,317.5940,0.0000,0,0
+33,crash-restart,accepted,accepted,,true,312.3950,312.3950,0,0
+34,duplicate,accepted,accepted,second copy rejected,true,314.2880,0.0000,0,0
+35,none,accepted,accepted,,true,319.7970,0.0000,0,0
+36,crash-restart,accepted,accepted,,true,309.7590,309.7590,0,0
+37,none,accepted,accepted,,true,323.7880,0.0000,0,0
+38,none,accepted,accepted,,true,307.5490,0.0000,0,0
+39,crash-restart,accepted,accepted,,true,309.1720,309.1720,0,0
+40,crash-restart,accepted,accepted,,true,311.8020,311.8020,0,0
+41,none,accepted,accepted,,true,306.5510,0.0000,0,0
+42,duplicate,accepted,accepted,second copy rejected,true,325.3240,0.0000,0,0
+43,late-records,accepted,accepted,,true,317.5670,0.0000,0,18
+44,crash-restart,accepted,accepted,,true,320.4880,320.4880,0,0
+45,none,accepted,accepted,,true,315.1440,0.0000,0,0
+46,late-records,accepted,accepted,,true,310.1400,0.0000,0,2
+47,duplicate,accepted,accepted,second copy rejected,true,311.2550,0.0000,0,0
+48,duplicate,accepted,accepted,second copy rejected,true,303.2230,0.0000,0,0
+49,duplicate,accepted,accepted,second copy rejected,true,300.2160,0.0000,0,0
+50,none,accepted,accepted,,true,314.2950,0.0000,0,0
+51,checkpoint-join,accepted,accepted,6 verifiers joined so far,true,321.9600,0.0000,0,0
+52,none,accepted,accepted,,true,303.9000,0.0000,0,0
+53,crash-restart,accepted,accepted,,true,322.0320,322.0320,0,0
+54,duplicate,accepted,accepted,second copy rejected,true,325.9810,0.0000,0,0
+55,late-beacon,accepted,accepted,,true,327.1590,0.0000,7200,0
+56,late-records,accepted,accepted,,true,317.9150,0.0000,0,2
+57,duplicate,accepted,accepted,second copy rejected,true,326.6240,0.0000,0,0
+58,late-beacon,accepted,accepted,,true,323.1770,0.0000,3600,0
+59,none,accepted,accepted,,true,318.8110,0.0000,0,0
+60,none,accepted,accepted,,true,314.6690,0.0000,0,0
+61,late-beacon,accepted,accepted,,true,308.9450,0.0000,7200,0
+62,none,accepted,accepted,,true,316.1970,0.0000,0,0
+63,none,accepted,accepted,,true,312.0730,0.0000,0,0
+64,crash-beyond-grace,halted,stream halted: a deadline was missed,,true,310.3900,310.3900,0,0

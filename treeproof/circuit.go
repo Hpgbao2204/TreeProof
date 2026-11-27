@@ -7,7 +7,6 @@ import (
 
 	"github.com/consensys/gnark/constraint/solver"
 	"github.com/consensys/gnark/frontend"
-	"github.com/consensys/gnark/std/hash/poseidon2"
 	"github.com/consensys/gnark/std/lookup/logderivlookup"
 	"github.com/consensys/gnark/std/rangecheck"
 )
@@ -41,18 +40,29 @@ func magnitudeHint(_ *big.Int, in []*big.Int, out []*big.Int) error {
 	if !ok {
 		return fmt.Errorf("unknown sampler table %v", in[0])
 	}
-	out[0].SetInt64(int64(Magnitude(tab, in[1])))
+	m := int64(Magnitude(tab, in[1]))
+	if samplerTamper.set {
+		m = samplerTamper.f(m, len(tab)-2)
+	}
+	out[0].SetInt64(m)
 	return nil
 }
 
-// hashVars is H(xs...) in circuit, matching H in mech.go.
-func hashVars(api frontend.API, xs ...frontend.Variable) frontend.Variable {
-	h, err := poseidon2.New(api)
-	if err != nil {
-		panic(err)
-	}
-	h.Write(xs...)
-	return h.Sum()
+// samplerTamper lets the deviation catalogue model a prover that supplies a
+// magnitude other than the one the table prescribes. It is only set while a
+// deviation is evaluated and never during honest proving.
+var samplerTamper struct {
+	set bool
+	f   func(m int64, tau int) int64
+}
+
+// WithSamplerTamper runs fn while the magnitude hint returns f(m, tau).
+func WithSamplerTamper(f func(m int64, tau int) int64, fn func()) {
+	regMu.Lock()
+	samplerTamper.set, samplerTamper.f = true, f
+	regMu.Unlock()
+	defer func() { regMu.Lock(); samplerTamper.set = false; regMu.Unlock() }()
+	fn()
 }
 
 // gadgetIn recomputes the batch root and the count x = sum of flags (R_in).
@@ -62,12 +72,12 @@ func gadgetIn(api frontend.API, id, flag, salt []frontend.Variable) (root, x fro
 	for j := range id {
 		api.AssertIsBoolean(flag[j])
 		x = api.Add(x, flag[j])
-		lvl[j] = hashVars(api, id[j], flag[j], salt[j])
+		lvl[j] = hashD(api, DomLeaf, id[j], flag[j], salt[j])
 	}
 	for len(lvl) > 1 {
 		nxt := make([]frontend.Variable, len(lvl)/2)
 		for j := range nxt {
-			nxt[j] = hashVars(api, lvl[2*j], lvl[2*j+1])
+			nxt[j] = hashD(api, DomNode, lvl[2*j], lvl[2*j+1])
 		}
 		lvl = nxt
 	}
@@ -106,8 +116,8 @@ func gadgetSampler(api frontend.API, p Params, u frontend.Variable) frontend.Var
 
 // gadgetRng opens the key commitment and derives the noise (R_rng).
 func gadgetRng(api frontend.API, p Params, k, rk, beta, t frontend.Variable) (ck, e frontend.Variable) {
-	ck = hashVars(api, k, rk)
-	u := hashVars(api, k, beta, t)
+	ck = hashD(api, DomKey, k, rk)
+	u := hashD(api, DomPRF, k, beta, t)
 	return ck, gadgetSampler(api, p, u)
 }
 
@@ -115,9 +125,9 @@ func stateDigest(api frontend.API, t frontend.Variable, a, e, z []frontend.Varia
 	in := make([]frontend.Variable, 0, len(a)+1)
 	in = append(in, t)
 	for i := range a {
-		in = append(in, hashVars(api, a[i], e[i], z[i]))
+		in = append(in, hashD(api, DomSlot, a[i], e[i], z[i]))
 	}
-	return hashVars(api, in...)
+	return hashD(api, DomState, in...)
 }
 
 // gadgetState opens S_{t-1}, applies the frontier transition and commits S_t

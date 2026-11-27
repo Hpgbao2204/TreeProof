@@ -6,21 +6,7 @@ import (
 	"math/bits"
 
 	"github.com/consensys/gnark-crypto/ecc/bn254/fr"
-	"github.com/consensys/gnark-crypto/ecc/bn254/fr/poseidon2"
 )
-
-// H is the algebraic hash used everywhere: Poseidon2 in Merkle-Damgard mode,
-// identical to the in-circuit gadget.
-func H(xs ...fr.Element) fr.Element {
-	h := poseidon2.NewMerkleDamgardHasher()
-	for i := range xs {
-		b := xs[i].Bytes()
-		h.Write(b[:])
-	}
-	var r fr.Element
-	r.SetBytes(h.Sum(nil))
-	return r
-}
 
 func feInt(v int64) fr.Element   { var e fr.Element; e.SetInt64(v); return e }
 func feUint(v uint64) fr.Element { var e fr.Element; e.SetUint64(v); return e }
@@ -78,12 +64,12 @@ func (b Batch) Count() int64 {
 func (b Batch) Root() fr.Element {
 	lvl := make([]fr.Element, len(b.ID))
 	for j := range b.ID {
-		lvl[j] = H(b.ID[j], feUint(uint64(b.Flag[j])), b.Salt[j])
+		lvl[j] = HD(DomLeaf, b.ID[j], feUint(uint64(b.Flag[j])), b.Salt[j])
 	}
 	for len(lvl) > 1 {
 		nxt := make([]fr.Element, len(lvl)/2)
 		for j := range nxt {
-			nxt[j] = H(lvl[2*j], lvl[2*j+1])
+			nxt[j] = HD(DomNode, lvl[2*j], lvl[2*j+1])
 		}
 		lvl = nxt
 	}
@@ -113,15 +99,15 @@ func StateDigest(t uint64, a, e []int64, z []fr.Element) fr.Element {
 	in := make([]fr.Element, 0, len(a)+1)
 	in = append(in, feUint(t))
 	for i := range a {
-		in = append(in, H(feInt(a[i]), feInt(e[i]), z[i]))
+		in = append(in, HD(DomSlot, feInt(a[i]), feInt(e[i]), z[i]))
 	}
-	return H(in...)
+	return HD(DomState, in...)
 }
 
 // NewCurator runs Setup: sample the key, commit to it, initialise S_0.
 func NewCurator(p Params) *Curator {
 	c := &Curator{P: p, K: RandFe(), RK: RandFe()}
-	c.Ck = H(c.K, c.RK)
+	c.Ck = HD(DomKey, c.K, c.RK)
 	n := p.Slots()
 	c.A, c.E, c.Z = make([]int64, n), make([]int64, n), make([]fr.Element, n)
 	c.S = StateDigest(0, c.A, c.E, c.Z)
@@ -130,7 +116,7 @@ func NewCurator(p Params) *Curator {
 
 // Noise derives e_t = Samp(H(k, beta, t)).
 func (c *Curator) Noise(beta fr.Element, t uint64) int64 {
-	u := H(c.K, beta, feUint(t))
+	u := HD(DomPRF, c.K, beta, feUint(t))
 	var ub big.Int
 	u.BigInt(&ub)
 	return c.P.SampleFromU(&ub)

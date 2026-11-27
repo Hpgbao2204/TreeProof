@@ -1,0 +1,152 @@
+TreeProof benchmarks: GOMAXPROCS=16, windows/amd64, runs=5
+[attacks]
+  P1   Re-roll  fresh noise for a reused node                                no proof                 pass=true
+  P2   Re-roll  open S_{t-1} with other noise                                no proof                 pass=true
+  P3   Rewrite  flip a committed record                                      no proof                 pass=true
+  P4   Rewrite  change an absorbed partial sum                               no proof                 pass=true
+  P5   Rewrite  keep a closed slot instead of resetting it (t=8)             no proof                 pass=true
+  P6   Grind    noise not equal to Samp(F_k(beta_t,t))                       no proof                 pass=true
+  P7   Grind    another beacon value in the statement                        no proof                 pass=true
+  P8   Grind    another key than the committed one                           no proof                 pass=true
+  P9   Grind    sampler: magnitude m+1                                       no proof                 pass=true
+  P10  Grind    sampler: magnitude m-1                                       no proof                 pass=true
+  P11  Grind    sampler: index outside the table (m=tau+1)                   no proof                 pass=true
+  P12  Skip     step index t+1                                               no proof                 pass=true
+  P13  Fork     previous digest of another history                           no proof                 pass=true
+  P14  Bias     shifted output y_t                                           no proof                 pass=true
+  V1   Fork     verifier's own S* differs                                    rejected                 pass=true
+  V2   Skip     another step index                                           rejected                 pass=true
+  V3   Grind    the real beacon value differs                                rejected                 pass=true
+  V4   Rewrite  another batch root                                           rejected                 pass=true
+  V5   Bias     shifted output                                               rejected                 pass=true
+  V6   Grind    another key commitment                                       rejected                 pass=true
+  V7   Fork     S_{t-1} and S_t swapped in the public input                  rejected                 pass=true
+  V8   Setup    verification key of an independent setup                     rejected                 pass=true
+  S1   Grind    batch root posted after tau_t                                rejected                 pass=true
+  S2   Grind    release after the deadline, then a valid next step           halted                   pass=true
+  S3   Re-roll  second release for an accepted step                          rejected                 pass=true
+  S4   Grind    release computed with a beacon value other than the round    rejected                 pass=true
+  S5   Fork     late verifier from a stale, then the correct checkpoint      rejected, accepted       pass=true
+  S6   Grind    curator re-commits to a fresh key mid-stream                 rejected                 pass=true
+  S7   Abort    withhold a release after seeing its noise, publish it late   halted                   pass=true
+  S8   Grind    release posted before the beacon round                       rejected                 pass=true
+  S9   Recovery crash between commitment and release, restart from disk      accepted                 pass=true
+  S10  Recovery beacon round published three periods late                    accepted                 pass=true
+  O1   Scope    fabricated record in a committed batch                       accepted                 pass=true
+  O2   Scope    one user contributes two flagged records                     accepted                 pass=true
+  O3   Scope    a submitted record is dropped from the batch                 accepted, receipt fails  pass=true
+  wrote attacks.csv (35 rows)
+  done in 30.4 s
+[abort]
+  publish only if E_1 > 0            completion 0.4898  Pr[E]=0.4898  Pr[E and done]=0.4898  Pr[E|done]=1.0000  bound 1.0000
+  honest                             completion 1.0000  Pr[E]=0.4909  Pr[E and done]=0.4909  Pr[E|done]=0.4909  bound 0.4909
+  abort at first error < -2 sigma sqrt(wt) completion 0.0000  Pr[E]=0.0000  Pr[E and done]=0.0000  Pr[E|done]=0.0000  bound NaN
+  complete only if final error >= 0  completion 0.4875  Pr[E]=0.4875  Pr[E and done]=0.4875  Pr[E|done]=1.0000  bound 1.0000
+  wrote abort.csv (4 rows)
+  done in 145.8 s
+[faults]
+  t= 1 none               accepted accepted 
+  t= 2 none               accepted accepted 
+  t= 3 late-beacon        accepted accepted 
+  t= 4 checkpoint-join    accepted accepted 1 verifiers joined so far
+  t= 5 checkpoint-join    accepted accepted 2 verifiers joined so far
+  t= 6 late-records       accepted accepted 
+  t= 7 crash-restart      accepted accepted 
+  t= 8 late-beacon        accepted accepted 
+  t= 9 none               accepted accepted 
+  t=10 none               accepted accepted 
+  t=11 none               accepted accepted 
+  t=12 late-records       accepted accepted 
+  t=13 checkpoint-join    accepted accepted 3 verifiers joined so far
+  t=14 crash-restart      accepted accepted 
+  t=15 none               accepted accepted 
+  t=16 duplicate          accepted accepted second copy rejected
+  t=17 none               accepted accepted 
+  t=18 late-beacon        accepted accepted 
+  t=19 crash-restart      accepted accepted 
+  t=20 checkpoint-join    accepted accepted 4 verifiers joined so far
+  t=21 none               accepted accepted 
+  t=22 none               accepted accepted 
+  t=23 duplicate          accepted accepted second copy rejected
+  t=24 none               accepted accepted 
+  t=25 none               accepted accepted 
+  t=26 none               accepted accepted 
+  t=27 none               accepted accepted 
+  t=28 none               accepted accepted 
+  t=29 none               accepted accepted 
+  t=30 late-beacon        accepted accepted 
+  t=31 checkpoint-join    accepted accepted 5 verifiers joined so far
+  t=32 none               accepted accepted 
+  t=33 crash-restart      accepted accepted 
+  t=34 duplicate          accepted accepted second copy rejected
+  t=35 none               accepted accepted 
+  t=36 crash-restart      accepted accepted 
+  t=37 none               accepted accepted 
+  t=38 none               accepted accepted 
+  t=39 crash-restart      accepted accepted 
+  t=40 crash-restart      accepted accepted 
+  t=41 none               accepted accepted 
+  t=42 duplicate          accepted accepted second copy rejected
+  t=43 late-records       accepted accepted 
+  t=44 crash-restart      accepted accepted 
+  t=45 none               accepted accepted 
+  t=46 late-records       accepted accepted 
+  t=47 duplicate          accepted accepted second copy rejected
+  t=48 duplicate          accepted accepted second copy rejected
+  t=49 duplicate          accepted accepted second copy rejected
+  t=50 none               accepted accepted 
+  t=51 checkpoint-join    accepted accepted 6 verifiers joined so far
+  t=52 none               accepted accepted 
+  t=53 crash-restart      accepted accepted 
+  t=54 duplicate          accepted accepted second copy rejected
+  t=55 late-beacon        accepted accepted 
+  t=56 late-records       accepted accepted 
+  t=57 duplicate          accepted accepted second copy rejected
+  t=58 late-beacon        accepted accepted 
+  t=59 none               accepted accepted 
+  t=60 none               accepted accepted 
+  t=61 late-beacon        accepted accepted 
+  t=62 none               accepted accepted 
+  t=63 none               accepted accepted 
+  t=64 crash-beyond-grace halted   stream halted: a deadline was missed 
+  records submitted 1074, committed 1074, still queued 0
+  wrote faults.csv (64 rows)
+  done in 24.7 s
+[keys]
+  go                           go1.27.0
+  github.com/consensys/gnark   v0.16.5
+  github.com/consensys/gnark-crypto v0.22.1-0.20261109214502-1b28c4e97311
+  curve                        BN254 (Groth16 with commitment extension for log-derivative lookups)
+  poseidon2                    width 2, 6 full rounds, 50 partial rounds, x^5 S-box, Merkle-Damgard over the width-2 compression
+  params                       L=13 B=64 kappa=128 sigma=1024 tau=12288
+  constraints                  94691
+  public_inputs                7
+  cs_bytes                     11707989
+  cs_sha256                    c5cd45a20a7ce09b255c3e90b99db11cfbf174e7d910af98f5925ab78398f190
+  pk_bytes                     19470123
+  vk_bytes                     720
+  pk_sha256_this_setup         22b7f425665e16ed70f17ff94169222750f235220193317bbc7dd0944d5c95d3
+  vk_sha256_this_setup         309ee86b68aa87911d1b0ea0197763bf3f1b73b0853493a0bf7388f810d75324
+  setup_s                      3.8605
+  iv_key                       11ad59c00a56eb57...
+  iv_prf                       17b4c142b11e6062...
+  iv_leaf                      08e0ef60c2e0fa18...
+  iv_node                      071d177012a00742...
+  iv_slot                      0c72e1fae6101a2e...
+  iv_state                     0fabed4a6862dc12...
+  iv_sum                       277f4ccf264aaf97...
+  iv_sumstate                  040269c4ac76bf6c...
+  iv_count                     0013843b6a55c817...
+  iv_chunks                    04353e42301d2d8f...
+  wrote keys.csv (25 rows)
+  done in 3.9 s
+total 204.8 s
+TreeProof benchmarks: GOMAXPROCS=16, windows/amd64, runs=5
+[abort]
+  publish only if E_1 > 0                  completion 0.4909  Pr[E]=0.4909  Pr[E and done]=0.4909  Pr[E|done]=1.0000  bound 1.0000
+  honest                                   completion 1.0000  Pr[E]=0.4911  Pr[E and done]=0.4911  Pr[E|done]=0.4911  bound 0.4911
+  abort at first error < -2 sigma sqrt(wt) completion 0.0000  Pr[E]=0.0000  Pr[E and done]=0.0000  Pr[E|done]=n/a  bound n/a
+  complete only if final error >= 0        completion 0.5125  Pr[E]=0.5125  Pr[E and done]=0.5125  Pr[E|done]=1.0000  bound 1.0000
+  wrote abort.csv (4 rows)
+  done in 144.1 s
+total 144.1 s

@@ -1,17 +1,36 @@
-attack,layer,rejected
-re-roll: fresh noise for a reused node,prover: constraint system unsatisfied,true
-re-roll: open previous state with other noise,prover: constraint system unsatisfied,true
-rewrite: change a committed record,prover: constraint system unsatisfied,true
-rewrite: change an absorbed partial sum,prover: constraint system unsatisfied,true
-"grind: noise not derived from (k, beta, t)",prover: constraint system unsatisfied,true
-grind: different beacon value,prover: constraint system unsatisfied,true
-grind: different key,prover: constraint system unsatisfied,true
-skip: step index t+1,prover: constraint system unsatisfied,true
-fork: previous digest of another history,prover: constraint system unsatisfied,true
-bias: shift the released value,prover: constraint system unsatisfied,true
-replay proof with verifier's own (different) S*,verifier: pairing check fails,true
-replay proof at another step index,verifier: pairing check fails,true
-replay proof with the real beacon value,verifier: pairing check fails,true
-replay proof with another batch root,verifier: pairing check fails,true
-replay proof with a shifted output,verifier: pairing check fails,true
-replay proof under another key commitment,verifier: pairing check fails,true
+id,threat,deviation,layer,expected,observed,pass,detail,ms
+P1,Re-roll,fresh noise for a reused node,P,no proof,no proof,true,prover: constraint system not satisfied,76.0840
+P2,Re-roll,open S_{t-1} with other noise,P,no proof,no proof,true,prover: constraint system not satisfied,42.9940
+P3,Rewrite,flip a committed record,P,no proof,no proof,true,prover: constraint system not satisfied,44.5140
+P4,Rewrite,change an absorbed partial sum,P,no proof,no proof,true,prover: constraint system not satisfied,82.0240
+P5,Rewrite,keep a closed slot instead of resetting it (t=8),P,no proof,no proof,true,prover: constraint system not satisfied,83.2510
+P6,Grind,"noise not equal to Samp(F_k(beta_t,t))",P,no proof,no proof,true,prover: constraint system not satisfied,44.0660
+P7,Grind,another beacon value in the statement,P,no proof,no proof,true,prover: constraint system not satisfied,39.8300
+P8,Grind,another key than the committed one,P,no proof,no proof,true,prover: constraint system not satisfied,36.4040
+P9,Grind,sampler: magnitude m+1,P,no proof,no proof,true,prover: constraint system not satisfied,41.8060
+P10,Grind,sampler: magnitude m-1,P,no proof,no proof,true,prover: constraint system not satisfied,46.0600
+P11,Grind,sampler: index outside the table (m=tau+1),P,no proof,no proof,true,prover: constraint system not satisfied,37.8940
+P12,Skip,step index t+1,P,no proof,no proof,true,prover: constraint system not satisfied,39.1390
+P13,Fork,previous digest of another history,P,no proof,no proof,true,prover: constraint system not satisfied,82.2930
+P14,Bias,shifted output y_t,P,no proof,no proof,true,prover: constraint system not satisfied,46.6750
+V1,Fork,verifier's own S* differs,V,rejected,rejected,true,verifier: pairing check fails,352.3840
+V2,Skip,another step index,V,rejected,rejected,true,verifier: pairing check fails,354.0390
+V3,Grind,the real beacon value differs,V,rejected,rejected,true,verifier: pairing check fails,370.9340
+V4,Rewrite,another batch root,V,rejected,rejected,true,verifier: pairing check fails,360.2560
+V5,Bias,shifted output,V,rejected,rejected,true,verifier: pairing check fails,344.4520
+V6,Grind,another key commitment,V,rejected,rejected,true,verifier: pairing check fails,352.6800
+V7,Fork,S_{t-1} and S_t swapped in the public input,V,rejected,rejected,true,verifier: pairing check fails,354.4870
+V8,Setup,verification key of an independent setup,V,rejected,rejected,true,verifier: pairing check fails,4355.5900
+S1,Grind,batch root posted after tau_t,S,rejected,rejected,true,batch root not on the bulletin before tau_t,1398.0580
+S2,Grind,"release after the deadline, then a valid next step",S,halted,halted,true,stream halted: a deadline was missed,1755.5060
+S3,Re-roll,second release for an accepted step,S,rejected,rejected,true,unexpected step index 4 (expected 5); second value equal to the first: true,1654.0060
+S4,Grind,release computed with a beacon value other than the round,S,rejected,rejected,true,pairing check failed,1326.5520
+S5,Fork,"late verifier from a stale, then the correct checkpoint",S,"rejected, accepted","rejected, accepted",true,accepted,1391.5970
+S6,Grind,curator re-commits to a fresh key mid-stream,S,rejected,rejected,true,pairing check failed,1425.6320
+S7,Abort,"withhold a release after seeing its noise, publish it late",S,halted,halted,true,stream halted: a deadline was missed,1375.1800
+S8,Grind,release posted before the beacon round,S,rejected,rejected,true,release precedes the beacon round of its step,1384.6600
+S9,Recovery,"crash between commitment and release, restart from disk",S,accepted,accepted,true,accepted; value equal to an uninterrupted run: true,1347.1160
+S10,Recovery,beacon round published three periods late,S,accepted,accepted,true,accepted,1340.5750
+O1,Scope,fabricated record in a committed batch,O,accepted,accepted,true,"the proof certifies the committed batch, not its origin",1328.5320
+O2,Scope,one user contributes two flagged records,O,accepted,accepted,true,contribution bounds belong to the ingestion layer,1351.1170
+O3,Scope,a submitted record is dropped from the batch,O,"accepted, receipt fails","accepted, receipt fails",true,dropping is visible to the user who holds the receipt,1344.2110

@@ -1,6 +1,6 @@
 // Command bench runs the TreeProof experiments and writes one CSV per experiment.
 //
-//	go run ./cmd/bench -exp all -out ../experiments/results
+//	go run ./cmd/bench -exp all -out results
 package main
 
 import (
@@ -25,15 +25,14 @@ import (
 	"github.com/consensys/gnark/frontend"
 	"github.com/consensys/gnark/frontend/cs/r1cs"
 	"github.com/consensys/gnark/logger"
-	"github.com/consensys/gnark/test"
 	"github.com/rs/zerolog"
 
 	tp "treeproof/treeproof"
 )
 
 var (
-	outDir = flag.String("out", "../experiments/results", "directory for CSV files")
-	exp    = flag.String("exp", "all", "comma list: breakdown,step,grid,sampler,prefix,oneshot,attacks,e2e,chunked,accuracy,year or all (all excludes year)")
+	outDir = flag.String("out", "results", "directory for CSV files")
+	exp    = flag.String("exp", "all", "comma list: breakdown,step,grid,sampler,prefix,oneshot,attacks,e2e,chunked,accuracy,year abort,faults,keys or all (all excludes year)")
 	runs   = flag.Int("runs", 5, "proofs per configuration")
 	quick  = flag.Bool("quick", false, "small sweeps for a smoke test")
 )
@@ -297,42 +296,30 @@ func expOneShot() {
 	writeCSV("oneshot.csv", append([]string{"L", "B"}, measCols...), []row{m.fill(row{"L": d(p.L), "B": d(p.B)})})
 }
 
+// expAttacks runs the deviation catalogue of the appendix at the default
+// parameters with real proofs; every case must have its expected outcome.
 func expAttacks() {
 	p := tp.DefaultParams()
+	if *quick {
+		p = tp.Params{L: 4, B: 4, Kappa: 64, Sigma: 8, TailMult: 12}
+	}
+	k, err := tp.Setup(p)
+	must(err)
 	var rows []row
-	// prover side: no satisfying witness exists for the deviating transition
-	for _, a := range tp.Attacks() {
-		w := tp.AttackWitness(p)
-		a.Do(&w, p)
-		err := test.IsSolved(tp.NewStepCircuit(p), w.Assign(p), field)
-		rows = append(rows, row{"attack": a.Name, "layer": "prover: constraint system unsatisfied", "rejected": fmt.Sprint(err != nil)})
-		fmt.Printf("  %-48s rejected=%v\n", a.Name, err != nil)
+	fails := 0
+	for _, c := range tp.Catalogue() {
+		r := c.Run(k)
+		if !r.Pass {
+			fails++
+		}
+		rows = append(rows, row{"id": r.ID, "threat": r.Threat, "deviation": r.Desc, "layer": r.Layer, "expected": r.Expect,
+			"observed": r.Observed, "pass": fmt.Sprint(r.Pass), "detail": r.Detail, "ms": f(r.Ms)})
+		fmt.Printf("  %-4s %-8s %-60s %-24s pass=%v\n", r.ID, r.Threat, r.Desc, r.Observed, r.Pass)
 	}
-	// verifier side: an honest proof replayed against a modified statement
-	w := tp.AttackWitness(p)
-	m := measure(tp.NewStepCircuit(p), w.Assign(p), 1)
-	one := fr.One()
-	muts := []struct {
-		name string
-		do   func(s *tp.Statement)
-	}{
-		{"replay proof with verifier's own (different) S*", func(s *tp.Statement) { s.SPrev.Add(&s.SPrev, &one) }},
-		{"replay proof at another step index", func(s *tp.Statement) { s.T++ }},
-		{"replay proof with the real beacon value", func(s *tp.Statement) { s.Beta.Add(&s.Beta, &one) }},
-		{"replay proof with another batch root", func(s *tp.Statement) { s.R.Add(&s.R, &one) }},
-		{"replay proof with a shifted output", func(s *tp.Statement) { s.Y++ }},
-		{"replay proof under another key commitment", func(s *tp.Statement) { s.Ck.Add(&s.Ck, &one) }},
+	writeCSV("attacks.csv", []string{"id", "threat", "deviation", "layer", "expected", "observed", "pass", "detail", "ms"}, rows)
+	if fails > 0 {
+		panic(fmt.Sprintf("%d deviation cases did not have their expected outcome", fails))
 	}
-	for _, mu := range muts {
-		st := w.St
-		mu.do(&st)
-		pubW, err := frontend.NewWitness(st.PublicOnly(), field, frontend.PublicOnly())
-		must(err)
-		err = groth16.Verify(m.proof, m.vk, pubW)
-		rows = append(rows, row{"attack": mu.name, "layer": "verifier: pairing check fails", "rejected": fmt.Sprint(err != nil)})
-		fmt.Printf("  %-48s rejected=%v\n", mu.name, err != nil)
-	}
-	writeCSV("attacks.csv", []string{"attack", "layer", "rejected"}, rows)
 }
 
 func expE2E() {
@@ -560,7 +547,7 @@ func chunkedFor(bc int, sizes []int, rows *[]row) {
 			must(err)
 			must(groth16.Verify(proofs[i], cvk, pw))
 		}
-		r := tp.H(cxs...)
+		r := tp.HD(tp.DomChunks, cxs...)
 		if !r.Equal(&st.R) {
 			panic("batch commitment mismatch")
 		}
@@ -612,8 +599,8 @@ func main() {
 	logger.Set(zerolog.Nop())
 	all := map[string]func(){"breakdown": expBreakdown, "accuracy": expAccuracy, "attacks": expAttacks, "oneshot": expOneShot,
 		"sampler": expSampler, "e2e": expE2E, "prefix": expPrefix, "step": expStep, "chunked": expChunked,
-		"grid": expGrid, "year": expYear}
-	order := []string{"breakdown", "accuracy", "attacks", "oneshot", "sampler", "e2e", "grid", "chunked", "prefix", "step"} // "year" is run on request
+		"grid": expGrid, "year": expYear, "abort": expAbort, "faults": expFaults, "keys": expKeys}
+	order := []string{"breakdown", "accuracy", "attacks", "oneshot", "sampler", "e2e", "grid", "chunked", "prefix", "step", "abort", "faults", "keys"} // "year" is run on request
 	want := strings.Split(*exp, ",")
 	if *exp == "all" {
 		want = order

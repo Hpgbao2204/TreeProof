@@ -1,0 +1,5 @@
+strategy,event,trials,completion,pr_event_ideal,pr_event_and_completed,pr_event_given_completed,bound_pideal_over_completion,tv_given_completed,mean_abort_step
+publish only if E_1 > 0,E_1 > 0,200000,0.4909,0.4909,0.4909,1.0000,1.0000,0.5091,1.0000
+honest,E_1 > 0,200000,1.0000,0.4911,0.4911,0.4911,0.4911,0.0000,0.0000
+abort at first error < -2 sigma sqrt(wt),all errors >= -2 sigma sqrt(wt),400,0.0000,0.0000,0.0000,n/a,n/a,1.0000,137.8950
+complete only if final error >= 0,y_T - X_T >= 0,400,0.5125,0.5125,0.5125,1.0000,1.0000,0.4875,8760.0000

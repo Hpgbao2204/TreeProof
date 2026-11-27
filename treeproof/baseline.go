@@ -39,8 +39,8 @@ type HashOnlyRng struct {
 }
 
 func (c *HashOnlyRng) Define(api frontend.API) error {
-	api.AssertIsEqual(hashVars(api, c.K, c.RK), c.Ck)
-	api.AssertIsEqual(hashVars(api, c.K, c.Beta, c.T), c.U)
+	api.AssertIsEqual(hashD(api, DomKey, c.K, c.RK), c.Ck)
+	api.AssertIsEqual(hashD(api, DomPRF, c.K, c.Beta, c.T), c.U)
 	return nil
 }
 
@@ -87,9 +87,9 @@ func (c *OneShotCircuit) Define(api frontend.API) error {
 	api.AssertIsEqual(root, c.R)
 	ck, e := gadgetRng(api, c.P, c.K, c.RK, c.Beta, c.T)
 	api.AssertIsEqual(ck, c.Ck)
-	api.AssertIsEqual(hashVars(api, api.Sub(c.T, 1), hashVars(api, c.X, c.Z)), c.SPrev)
+	api.AssertIsEqual(hashD(api, DomSumState, api.Sub(c.T, 1), hashD(api, DomSum, c.X, c.Z)), c.SPrev)
 	xn := api.Add(c.X, x)
-	api.AssertIsEqual(hashVars(api, c.T, hashVars(api, xn, c.ZNew)), c.SNext)
+	api.AssertIsEqual(hashD(api, DomSumState, c.T, hashD(api, DomSum, xn, c.ZNew)), c.SNext)
 	api.AssertIsEqual(api.Add(xn, e), c.Y)
 	return nil
 }
@@ -101,9 +101,9 @@ func OneShotAssign(p Params, k, rk fr.Element, t uint64, xPrev int64, b Batch, b
 	cur := &Curator{P: p, K: k, RK: rk}
 	e := cur.Noise(beta, t)
 	xn := xPrev + b.Count()
-	c.Ck, c.R, c.Beta, c.T = H(k, rk), b.Root(), beta, t
-	c.SPrev = H(feUint(t-1), H(feInt(xPrev), z))
-	c.SNext = H(feUint(t), H(feInt(xn), zn))
+	c.Ck, c.R, c.Beta, c.T = HD(DomKey, k, rk), b.Root(), beta, t
+	c.SPrev = HD(DomSumState, feUint(t-1), HD(DomSum, feInt(xPrev), z))
+	c.SNext = HD(DomSumState, feUint(t), HD(DomSum, feInt(xn), zn))
 	c.Y = feInt(xn + e)
 	c.K, c.RK, c.X, c.Z, c.ZNew = k, rk, feInt(xPrev), z, zn
 	for j := 0; j < p.B; j++ {
@@ -148,7 +148,7 @@ func NewPrefixCircuit(p Params, t uint64) *PrefixCircuit {
 }
 
 func (c *PrefixCircuit) Define(api frontend.API) error {
-	api.AssertIsEqual(hashVars(api, c.K, c.RK), c.Ck)
+	api.AssertIsEqual(hashD(api, DomKey, c.K, c.RK), c.Ck)
 	y := frontend.Variable(0)
 	for s := range c.ID {
 		root, x := gadgetIn(api, c.ID[s], c.Flag[s], c.Salt[s])
@@ -156,7 +156,7 @@ func (c *PrefixCircuit) Define(api frontend.API) error {
 		y = api.Add(y, x)
 	}
 	for i, s := range QueryPath(c.Step) {
-		u := hashVars(api, c.K, c.Beta[i], s)
+		u := hashD(api, DomPRF, c.K, c.Beta[i], s)
 		y = api.Add(y, gadgetSampler(api, c.P, u))
 	}
 	api.AssertIsEqual(y, c.Y)
@@ -168,7 +168,7 @@ func PrefixAssign(p Params, k, rk fr.Element, batches []Batch, betas []fr.Elemen
 	t := uint64(len(batches))
 	c := NewPrefixCircuit(p, t)
 	cur := &Curator{P: p, K: k, RK: rk}
-	c.Ck, c.K, c.RK = H(k, rk), k, rk
+	c.Ck, c.K, c.RK = HD(DomKey, k, rk), k, rk
 	var y int64
 	for s, b := range batches {
 		c.R[s] = b.Root()
